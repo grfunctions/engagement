@@ -240,7 +240,8 @@
     .rm-hint {
       position: absolute;
       bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
-      inset-x: 0;
+      left: 0;
+      right: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -265,6 +266,7 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid rgba(201, 164, 105, 0.75);
       box-shadow: 0 6px 22px rgba(34, 56, 62, 0.22), 0 2px 6px rgba(0, 0, 0, 0.1);
+      opacity: 1 !important;
       animation: heroScrollFloat 2.2s ease-in-out infinite;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -557,7 +559,7 @@
       style="--inv-shared-prose: var(--font-cormorant), var(--font-playfair), serif; --inv-shared-prose-adjust: ex-height 0.475; --inv-shared-prose-light: 400;">
       <div class="rm relative -mx-5 -mt-12 @md:-mt-20" style="color: rgb(34, 56, 62);">
         <!-- ==================== 3. HERO COVER (Invocation, Names, Cover Photo) ==================== -->
-        <section class="rm-cover relative h-[220svh]">
+        <section class="rm-cover relative h-[200svh]">
           <div class="sticky top-0 h-[100svh] overflow-hidden"
             style="background: linear-gradient(rgb(200, 232, 243), rgb(200, 232, 243) 10%, rgb(205, 232, 241) 15.4%, rgb(216, 232, 233) 20.8%, rgb(230, 232, 224) 26.2%, rgb(234, 239, 224) 29.8%, rgb(240, 234, 217) 33.4%, rgb(142, 148, 104) 45%, rgb(91, 106, 56) 60%, rgb(94, 122, 51) 80%, rgb(110, 127, 69) 100%); transform: translateZ(0px); will-change: transform; backface-visibility: hidden;">
             <div
@@ -3974,7 +3976,7 @@
                           <div class="relative overflow-hidden"
                             style="border-radius: 2px; background: rgb(232, 243, 240);"><img loading="lazy"
                               decoding="async" alt="Cake Ceremony" class="block w-full h-auto"
-                              src="images/romance/cocktail.webp"
+                              src="images/romance/cake.webp"
                               style="opacity: 1; transition: opacity 0.45s ease-out;"></div><span
                             class="rm-tag absolute -bottom-4 left-4 w-11 h-11 rounded-full flex items-center justify-center text-[17px] tabular-nums lining-nums"
                             style="font-family: var(--font-cormorant), var(--font-playfair), serif; font-weight: 600; background: rgb(255, 252, 248); color: rgb(34, 56, 62); box-shadow: rgb(255, 252, 248) 0px 0px 0px 2px inset, rgb(201, 164, 105) 0px 0px 0px 3px inset, rgb(255, 252, 248) 0px 0px 0px 5px inset, rgb(62, 114, 106) 0px 0px 0px 5.6px inset, rgba(34, 56, 62, 0.3) 0px 10px 18px -10px; translate: none; rotate: none; scale: none; "
