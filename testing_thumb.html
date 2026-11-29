@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thumb Test</title>
+  <style>
+    body {
+      margin: 0;
+      background: #e5ece5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: linear-gradient(180deg, #cce8f1 0%, #e5ece1 50%, #5e7a33 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .center-target {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 140px;
+      height: 140px;
+      border: 2px dashed rgba(255,255,255,0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: sans-serif;
+      font-size: 12px;
+    }
+
+    @keyframes giantThumbDemo {
+      0% {
+        opacity: 0;
+        transform: translate(45px, 20px) rotate(6deg);
+      }
+      18% {
+        opacity: 0.95;
+        transform: translate(0, 0) rotate(0deg);
+      }
+      34% {
+        opacity: 0.95;
+        transform: translate(-4px, -2px) scale(0.96) rotate(-1deg);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      78% {
+        opacity: 0.95;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(30px, 15px) scale(1.02);
+      }
+    }
+
+    @keyframes giantRippleDemo {
+      0%, 28% {
+        opacity: 0;
+        transform: scale(0.2);
+      }
+      36% {
+        opacity: 0.85;
+        transform: scale(0.6);
+      }
+      65% {
+        opacity: 0;
+        transform: scale(2.4);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2.4);
+      }
+    }
+
+    .fg-touch-hint {
+      position: absolute;
+      right: 0;
+      top: 48%;
+      transform-origin: right bottom;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      animation: giantThumbDemo 3.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s 1 forwards;
+      filter: drop-shadow(0 3px 12px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 3px rgba(34, 56, 62, 0.2));
+    }
+    .fg-touch-ripple {
+      transform-origin: 32px 52px;
+      animation: giantRippleDemo 3.6s ease-out 0.5s 1 forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="center-target">Tap Target</div>
+    
+    <div class="fg-touch-hint" aria-hidden="true">
+      <svg width="170" height="125" viewBox="0 0 170 125" fill="none">
+        <!-- Ripple circles centered at thumb tip pad (32, 52) -->
+        <circle cx="32" cy="52" r="14" stroke="rgb(62, 114, 106)" stroke-width="2" class="fg-touch-ripple" />
+        <circle cx="32" cy="52" r="24" stroke="rgba(201, 164, 105, 0.7)" stroke-width="1.2" class="fg-touch-ripple" style="animation-delay: 0.58s;" />
+        
+        <!-- Thumb outline -->
+        <g stroke="rgb(34, 56, 62)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Main thumb silhouette -->
+          <path d="M 170 38
+                   C 145 30, 115 25, 88 23
+                   C 72 22, 52 23, 38 27
+                   C 26 31, 18 39, 18 49
+                   C 18 59, 25 67, 38 72
+                   C 55 78, 85 79, 112 85
+                   C 135 90, 155 100, 170 112" 
+                stroke-width="2.4" />
+          
+          <!-- Thumbnail outline -->
+          <path d="M 44 32
+                   C 36 29, 28 32, 25 38
+                   C 23 43, 24 49, 28 53
+                   C 33 51, 41 46, 44 40
+                   C 45 37, 45 34, 44 32 Z" 
+                stroke-width="1.4" 
+                stroke="rgba(34, 56, 62, 0.65)" />
+          
+          <!-- Subtle thumb knuckle creases -->
+          <path d="M 94 28 C 92 36, 91 43, 94 49" stroke-width="1.3" stroke="rgba(34, 56, 62, 0.4)" />
+          <path d="M 99 30 C 97 36, 96 42, 99 47" stroke-width="1.1" stroke="rgba(34, 56, 62, 0.3)" />
+
+          <!-- IP joint crease near tip -->
+          <path d="M 52 35 C 50 40, 50 45, 52 50" stroke-width="1.1" stroke="rgba(34, 56, 62, 0.35)" />
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

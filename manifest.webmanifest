@@ -1,0 +1,20 @@
+{
+  "name": "Pastel Garden Romance Invitation",
+  "short_name": "Invitation",
+  "start_url": "./pastel-garden-romance.html",
+  "display": "standalone",
+  "theme_color": "#2b1e17",
+  "background_color": "#f6eef0",
+  "icons": [
+    {
+      "src": "./icons/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
