@@ -4318,8 +4318,8 @@
   </div>
 
   <!-- ==================== INTERACTIVE CONTROLS (Reveal, Petals, Music, Gallery, RSVP) ==================== -->
-  <!-- Optional: Add your own MP3 URL in src="" below to play custom background music -->
-  <audio id="bg-music" loop preload="none"></audio>
+  <!-- Optional: Add your own MP3 URL in src="media/The_Auspicious_Hour.mp3" below to play custom background music -->
+  <audio id="bg-music" loop preload="none" src="media/The_Auspicious_Hour.mp3" loop preload="auto"></audio>
 
   <!-- Gallery Lightbox Modal -->
   <div id="gallery-lightbox"
@@ -4492,8 +4492,18 @@
             petal.classList.add('rm-petal-live');
           });
           launchRevealConfetti();
-          if (bgAudio && bgAudio.getAttribute('src')) {
-            bgAudio.play().then(() => { musicPlaying = true; }).catch(() => { });
+          if (bgAudio) {
+            if (!bgAudio.getAttribute('src')) bgAudio.setAttribute('src', 'media/The_Auspicious_Hour.mp3');
+            bgAudio.volume = 0;
+            bgAudio.play().then(() => {
+              musicPlaying = true;
+              let v = 0;
+              const fade = setInterval(() => {
+                v = Math.min(0.28, v + 0.02);
+                bgAudio.volume = v;
+                if (v >= 0.28) clearInterval(fade);
+              }, 100);
+            }).catch(() => { });
           }
 
           // 3. Remove reveal overlay & glide in hero title/Ganesha over the clear photo
