@@ -53,41 +53,37 @@
         opacity: 0;
         transform: translate(45px, 25px) rotate(8deg);
       }
-      18% {
+      12% {
         opacity: 0.95;
         transform: translate(0, 0) rotate(0deg);
       }
-      33% {
+      21% {
         opacity: 0.95;
         transform: translate(-3px, 2px) scale(0.96) rotate(-3.5deg);
       }
-      48% {
+      31% {
         opacity: 0.95;
         transform: translate(0, 0) scale(1) rotate(0deg);
       }
-      78% {
+      50% {
         opacity: 0.95;
         transform: translate(0, 0) scale(1) rotate(0deg);
       }
-      100% {
+      64%, 100% {
         opacity: 0;
         transform: translate(30px, 16px) rotate(5deg);
       }
     }
     @keyframes giantRippleDemo {
-      0%, 29% {
+      0%, 18% {
         opacity: 0;
         transform: scale(0.2);
       }
-      35% {
+      23% {
         opacity: 0.9;
         transform: scale(0.55);
       }
-      66% {
-        opacity: 0;
-        transform: scale(2.4);
-      }
-      100% {
+      44%, 100% {
         opacity: 0;
         transform: scale(2.4);
       }
@@ -101,7 +97,7 @@
       z-index: 25;
       pointer-events: none;
       opacity: 0;
-      animation: giantThumbDemo 3.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s 1 forwards;
+      animation: giantThumbDemo 5.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s infinite;
       filter: drop-shadow(0 3px 12px rgba(255, 255, 255, 0.95)) drop-shadow(0 1px 4px rgba(34, 56, 62, 0.18));
     }
     .fg-touch-ripple-wrap {
@@ -115,7 +111,7 @@
     }
     .fg-touch-ripple {
       transform-origin: 32px 32px;
-      animation: giantRippleDemo 3.6s ease-out 0.5s 1 forwards;
+      animation: giantRippleDemo 5.6s ease-out 0.5s infinite;
     }
 
     #reveal-screen.is-opening .fg-wipe.fg-band {
@@ -306,21 +302,24 @@
       0% {
         transform: translate3d(0, 0, 0);
       }
-      30% {
-        transform: translate3d(0, -48px, 0);
+      34% {
+        transform: translate3d(0, -88px, 0);
+        animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
       }
-      55% {
-        transform: translate3d(0, -6px, 0);
+      54% {
+        transform: translate3d(0, 0, 0);
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       }
-      75% {
-        transform: translate3d(0, -20px, 0);
+      70% {
+        transform: translate3d(0, -14px, 0);
+        animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
       }
-      100% {
+      84%, 100% {
         transform: translate3d(0, 0, 0);
       }
     }
     .page-peek-active {
-      animation: pagePeekBounce 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      animation: pagePeekBounce 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
       will-change: transform;
     }
 
@@ -4143,8 +4142,7 @@
                             TBA</span></p>
                         <p class="mt-4 italic text-[1.12rem] leading-snug"
                           style="font-family: var(--font-cormorant), var(--font-playfair), serif; color: rgb(74, 96, 102); font-weight: 500;"
-                          data-i18n="event2Desc">Raise a toast to the newly engaged couple with music, dancing and
-                          dinner under the stars.</p>
+                          data-i18n="event2Desc">Join us right after the ceremony as we cut the cake and share a sweet moment of celebration together.</p>
                         
                       </div>
                     </div>
@@ -4499,9 +4497,9 @@
               musicPlaying = true;
               let v = 0;
               const fade = setInterval(() => {
-                v = Math.min(0.28, v + 0.02);
+                v = Math.min(0.10, v + 0.01);
                 bgAudio.volume = v;
-                if (v >= 0.28) clearInterval(fade);
+                if (v >= 0.10) clearInterval(fade);
               }, 100);
             }).catch(() => { });
           }
@@ -4552,7 +4550,7 @@
           const svg = musicBtn.querySelector('svg');
           if (svg) svg.classList.toggle('animate-spin', musicPlaying);
           if (bgAudio && bgAudio.getAttribute('src')) {
-            if (musicPlaying) bgAudio.play().catch(() => { });
+            if (musicPlaying) { bgAudio.volume = 0.10; bgAudio.play().catch(() => { }); }
             else bgAudio.pause();
           }
         });
@@ -4704,7 +4702,7 @@
           num02: "०२",
           event2Title: "केक सेरेमनी",
           event2Dress: "पोशाख संहिता: कॉकटेल ग्लॅम",
-          event2Desc: "नवनिश्चितांचे अभिनंदन करण्यासाठी संगीत, नृत्य आणि सायंभोजनाचा एक खास सांजसोहळा.",
+          event2Desc: "साक्षगंध सोहळ्यानंतर गोड केक कापून या आनंदाच्या क्षणाची गोड सुरुवात करूया.",
           memoriesEyebrow: "सुंदर आठवणी",
           galleryTitle: "आमची गॅलरी",
           venueEyebrow: "सोहळ्याचे ठिकाण",
@@ -4781,7 +4779,7 @@
           num02: "02",
           event2Title: "Cake Ceremony",
           event2Dress: "Dress code: Cocktail Glam",
-          event2Desc: "Raise a toast to the newly engaged couple with music, dancing and dinner under the stars.",
+          event2Desc: "Join us right after the ceremony as we cut the cake and share a sweet moment of celebration together.",
           memoriesEyebrow: "Memories",
           galleryTitle: "Our Gallery",
           venueEyebrow: "Where it's all happening",
